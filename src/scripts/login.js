@@ -18,9 +18,26 @@ button.addEventListener('click', event => {
 
     if (
         username_value !== sessionStorage.getItem('username') ||
-        username_value !== sessionStorage.getItem('password')
+        password_value !== sessionStorage.getItem('password')
      ) {
         alert('Dados invalidos.');
         return;
     };
+
+    alert('Acesso permitido.');
+        
+    window.location.href = './home.html';
+
+});
+
+const checkbox = document.querySelector('#checkbox-login');
+
+checkbox.addEventListener('change', () => {
+    const type = password.getAttribute('type');
+
+    if (type === 'password') {
+        password.setAttribute('type', 'text');
+        return;
+    };
+    password.setAttribute('type', 'password');
 });
